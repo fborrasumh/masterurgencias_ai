@@ -1,8 +1,8 @@
 /* Service worker opcional para las apps MedUrgencias-UMH.
    Da funcionamiento offline del "shell" (el propio HTML ya visitado y las
-   tipografías de Google Fonts). Las llamadas a la API de OpenAI SIEMPRE
+   tipografías de Google Fonts). Las llamadas a las API de IA SIEMPRE
    requieren conexión y nunca se cachean. Colocar en la raíz de /docs. */
-const CACHE = "medurg-shell-v1";
+const CACHE = "medurg-shell-v2";
 
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
@@ -18,8 +18,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // Nunca cachear la API de OpenAI ni otras APIs dinámicas.
-  if (/api\.openai\.com/.test(url.host)) return;
+  // Nunca cachear las API de IA ni otras APIs dinámicas.
+  if (/api\.openai\.com|generativelanguage\.googleapis\.com|api\.anthropic\.com/.test(url.host)) return;
 
   const sameOrigin = url.origin === self.location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com/.test(url.host);

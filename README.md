@@ -9,7 +9,7 @@ Estas herramientas son **simuladores formativos**. **No sustituyen el juicio cl�
 ## Arquitectura (kernel compartido)
 
 - Single-file HTML + JavaScript vanilla, sin frameworks ni backend.
-- Modelo `gpt-6-luna` (temperatura 1) vía API de OpenAI; clave en `localStorage` (`ia_openai_key`), compartida entre todas las apps del mismo dominio.
+- Tres proveedores de IA a elegir con la clave de cada persona: OpenAI (`gpt-6-luna` por defecto), Google Gemini (`gemini-3.5-flash-lite`) y Anthropic Claude (`claude-haiku-5-5`). El modelo se puede cambiar. Las claves se guardan solo en `localStorage` (`ia_openai_key`, `ia_gemini_key`, `ia_anthropic_key`), compartidas entre las apps del mismo dominio.
 - Flujo en 3 fases: **Caso clínico generado por IA → Simulación en rol (paciente / monitor / equipo) → Evaluación con rúbrica (JSON estructurado)**.
 - Historial de sesiones en **IndexedDB** (una base por app: `medurg_umh_<id>`).
 - Exportación de informe: **Markdown**, **.docx** (docx.js con carga perezosa desde CDN) e impresión/PDF del navegador.
